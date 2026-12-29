@@ -1,0 +1,35 @@
+{
+  "name": "hackmas-sweaterclaus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SweaterClaus — The World's Gloriously Tackiest Ugly-Christmas-Sweater GitHub Repo Judge & Holiday Fixer Agent on Fly Sprites 2.",
+  "engines": {
+    "node": "^22.16.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:web && npm run build:server",
+    "start": "node --env-file-if-exists=.env dist/server/server/index.js",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "vitest run",
+    "verify:e2e": "node scripts/run-python.mjs scripts/verify_e2e.py"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^3.0.4"
+  }
+}
